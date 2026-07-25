@@ -4,19 +4,17 @@ An interactive learning skill for AI coding assistants that turns your Obsidian 
 
 ## Features
 
-- **Interactive dialogue** — Ask questions, get corrected, build understanding through conversation
-- **Smart note selection** — `/ttl` picks from your pending concepts, prioritizing partially-mastered (`half`) topics
-- **Auto-status tracking** — Notes move through `notyet → half → done`, auto-determined by dialogue quality
-- **Three summary templates** — Adapts to learning scale:
+- **Ask in natural language** — `/ttl <question>` accepts a full question. The agent extracts every knowledge point (including implicit ones), confirms the list with you, then teaches them one by one
+- **Multi-concept sessions** — One question like *"What's a policy black swan, and what about support and resistance levels?"* becomes three ordered knowledge points, each with its own note
+- **Concept-by-concept flow** — Saying "了解了" advances to the next knowledge point instead of ending the whole session; the session only ends when no points remain
+- **Immediate note-writing** — Each knowledge point gets its note written the moment it's completed, so pausing never loses finished work
+- **Dedup-aware** — Existing notes are detected before creating new ones; the agent reopens old notes to continue learning
+- **Auto-status tracking** — Notes move through `notyet → half → done`, auto-determined by dialogue quality (the agent asks you only when confidence is low)
+- **Per-concept + session summary** — Every knowledge point uses a diary-style note; sessions covering 4+ concepts also get one sectioned session-summary note
 
-| Scale | Concepts | Template | Description |
-|-------|----------|----------|-------------|
-| **S** | 1-3 | Diary summary | Quick Q&A, misconceptions, one takeaway |
-| **M** | 4-9 | Sectioned note | Theme-organized, callouts, key points |
-| **L** | 10+ | Full structured note | TOC with wikilinks, chapters, comparison tables, command reference |
-
-- **Knowledge graph** — Auto-discovers and creates bidirectional wikilinks between related notes
+- **Knowledge graph** — Auto-discovers and creates bidirectional wikilinks between related notes, including cross-links between all concepts from the same session
 - **Auto-file-organization** — `done` notes automatically move to the right domain folder
+- **Resumable sessions** — Pausing mid-way stores the remaining concepts; next `/ttl <topic>` offers to continue from where you left off
 
 ## Installation
 
@@ -41,36 +39,44 @@ Ensure you have the `obsidian-cli` skill installed and Obsidian running (skill a
 | Command | Behavior |
 |---------|----------|
 | `/ttl` | Pick a random concept from `waitTolearn`, prioritizing `half` status |
-| `/ttl <topic>` | Learn about a specific topic (auto-creates note if new) |
+| `/ttl <topic or question>` | Parse the input, identify knowledge points (including implicit ones), confirm the list, then learn each in sequence |
+
+Example:
+
+```
+/ttl 这个政策黑天鹅是什么意思，支撑位和压力位呢？
+→ Identifies 3 knowledge points: 支撑位, 压力位, 政策黑天鹅
+→ Orders them by dependency, confirms with you
+→ Teaches each, writes a note per concept, then reports
+```
 
 ## How It Works
 
 ```
-User types /ttl <topic>
+User types /ttl <topic or question>
     │
     ▼
 Stage 0: Auto-launch Obsidian if needed
     │
     ▼
-Stage 1: Find or create note in waitTolearn/
+Stage 1: Parse input → extract knowledge points → standardize names →
+         order by dependency → dedup against existing notes → confirm list
+         (no-argument /ttl still just picks a random pending note)
     │
     ▼
-Stage 2: Read note, explain concept (your knowledge)
+For each confirmed knowledge point (loop):
+    ├─ Stage 2: Read/create note, explain concept (your knowledge)
+    ├─ Stage 3: Interactive dialogue (correct errors, answer questions)
+    │           "了解了" → ask "continue to next?" → advance or end session
+    ├─ Stage 4: Write per-concept summary immediately (status auto-determined)
+    ├─ Stage 5: Update status (half/done) → move if done
+    └─ Stage 6: Build knowledge graph (wikilinks, including intra-session)
     │
     ▼
-Stage 3: Interactive dialogue (correct errors, answer questions)
+Session end: if 4+ concepts covered, create a sectioned session-summary note
     │
     ▼
-Stage 4: Auto-detect scale (S/M/L) and write summary
-    │
-    ▼
-Stage 5: Update status (half/done) → move if done
-    │
-    ▼
-Stage 6: Build knowledge graph (wikilinks)
-    │
-    ▼
-Stage 7: Completion report
+Stage 7: Completion report (all concepts, statuses, note paths)
 ```
 
 ## Status Model
@@ -91,10 +97,12 @@ Stage 7: Completion report
 
 - **Obsidian not running**: Auto-launches, polls until ready (15s timeout)
 - **waitTolearn empty**: Informs user, no crash
-- **Specified topic doesn't exist**: Auto-creates template note
-- **Scale escalation**: New sessions on same topic may upgrade S→M→L template
+- **Question has no clear knowledge points**: Asks what you want to learn instead of guessing
+- **Concept already has a note**: Detected during dedup; reopens the old note to continue instead of creating a duplicate
+- **Concept already `done`**: Asks whether to review or skip
+- **Scale escalation**: When one topic accumulates 4+ concepts across sessions, the note upgrades to a sectioned/structured template — old diary entries are merged into a "学习历程" section, never discarded
 - **Obsidian CLI caching**: Direct filesystem writes used when CLI cache is stale
-- **User pauses mid-dialogue** ("先不学了", "下次再学"): Asks to save progress summary → if yes: writes partial summary with `half` status → if no: leaves unchanged
+- **User pauses mid-dialogue** ("先不学了", "下次再学"): Asks to save progress → completed concepts are already saved; in-progress concept saved as `half`; remaining concepts stored in `pending_concepts` frontmatter for resume next time
 
 ## License
 
