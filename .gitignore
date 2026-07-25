@@ -1,3 +1,6 @@
 # Internal design docs (not needed for users)
 test-scenarios.md
 baseline-results.md
+
+# Framework runtime state
+.sisyphus/
