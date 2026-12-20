@@ -104,6 +104,14 @@ Stage 7: Completion report (all concepts, statuses, note paths)
 - **Obsidian CLI caching**: Direct filesystem writes used when CLI cache is stale
 - **User pauses mid-dialogue** ("先不学了", "下次再学"): Asks to save progress → completed concepts are already saved; in-progress concept saved as `half`; remaining concepts stored in `pending_concepts` frontmatter for resume next time
 
+## Governance
+
+This repository is paused. Governance is intentionally minimal and documentation-only:
+
+- **Architecture decisions** — [`docs/adr/README.md`](docs/adr/README.md) is the ADR index and conventions. It currently records no ADRs; historical design notes stay in `plan.md` and `SKILL.md` and are not retroactively converted.
+- **Repository wiki** — the OpenWiki homepage lives in [`openwiki/index.md`](openwiki/index.md), with navigation in [`openwiki/quickstart.md`](openwiki/quickstart.md).
+- **Verification** — there is no CI. Documentation-only changes are checked locally (whitespace, relative links, changed-file scope) as described in the ADR index.
+
 ## License
 
 MIT

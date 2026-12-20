@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:8222ba5f5b6ab107ef5da6c608b4985dfecc46e86a9bf0a62cba35f76e97a8e5",
+  "claims": [
+    {
+      "id": "claim_1888c8554a604efbb53bc3938ce245eb",
+      "statement": "time-to-learn 以单个 SKILL.md 作为技能本体，定义 /ttl 的 Stage 0–7 工作流、S/M/L 笔记模板、状态更新规则与边界处理；仓库中没有应用代码或测试。",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:9b3d948258e3b49662fce39ee2efe380f87a9eabb459a86f69e7ea37d86ed58f"
+        },
+        {
+          "resource": "repo://SKILL.md",
+          "version": "repo-file-v1:sha256:9d271bdc5d73766c57c9e00a6dd15675f3876f5f76329abce482145085bef894"
+        }
+      ]
+    },
+    {
+      "id": "claim_3665bfada7e94d35ab2df908d04d0c77",
+      "statement": "状态模型为 notyet → half → done：half 在下次 /ttl 中优先，done 会从 waitTolearn 移到领域文件夹。",
+      "evidence": [
+        {
+          "resource": "repo://SKILL.md#L33-L41",
+          "version": "repo-lines-v1:sha256:6e4a9841d56c68ffcd8b3a15eb6b69f19a18ad6842cd140c382e5764effaf235:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGQ3Y2E5Yzg0ZjRkYThhNjA1NzAwODY1ZTc4ZDY2MTA0MTMyZGY3Y2YxZTQ4MmRhZWNlNmJhYTU2MDExMzdhMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjllZjJhYjEzYmQ5MDJiZmJmMGQ5ZmQyMzdlZjMxNGQ1ZTA2OWM5NDdiZmQ5MDdiMDlmNjY0N2ExNzQ1YjU0NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWQyMGVhNTc5N2NhMTkwMmY3ZjU5YTE3YzliOTkwOTIxNzUyZWM4MDY1Y2RhMDc0NmM2ZDFjM2YzMzM2ZWE5NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTU4MjNjMjQxNzc1NTkwYjI1NmY5OTc2ZDc2MDUxZjY4ODRiNjY4OTJkZDZiYjRiYWMyZWY1NzhmZTEyYWM5ZiJ9"
+        },
+        {
+          "resource": "repo://SKILL.md#L478-L496",
+          "version": "repo-lines-v1:sha256:d472c5d5bf372e9df5a5fdd15a2ffb5df88107d03ea3121ebbcca037a4ce4b25:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkYjJmODhiNzYwNzI5ZjRmZWRkNzg1YWZlNTcyMTJkZDM2NjM5NjQ3ODA2NTE5Yzc2NzcxMWEzZTdjNGQ5M2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxYjY5ZmY5OTdhMTJiN2Q0ODdjNjljMThhOWZmNjg2Y2NkZjAyNDRlMjRhMmRlMzgzN2FmYWM5Njc4NWJlYmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiODc0M2I5YTliZDlmYTZjZDBlNWU1OThiNzk4OTMwMWE0OTMzNDhjZjliYTAzODI0ZGZiN2ZkZDRkNmQ4YjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlZTU1MmJhNWVlMzQ3N2Y3YTZiMGI5NDRlZGMyNGFkYTAxOTcxZTAzNjBhOGY0MDRkMGMwODkwMWEwZmU0MzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ff22708cbce14094b0d742441b2e5644",
+      "statement": "有参数的 /ttl 在讲解前执行知识点抽取、标准化命名、依赖排序与查重，并把清单交给用户确认后再逐个讲解。",
+      "evidence": [
+        {
+          "resource": "repo://SKILL.md#L92-L133",
+          "version": "repo-lines-v1:sha256:4da6e32fed2af66747fa49f9b3fc4c6d4bc669dd12f5d2a6a64fb80b8702cb58:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlNDgwYTAwZjIyYTM3YmMzMDllODZlYjNiNGI0NDhjNzU1M2MyYzYyZTkwYmU0MjQxNGY2MzYxOWQ5ZDRkNjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwMzliMGQzMTg3ODkzMTNiM2ZkNjI3ZTQxMjAwNWFjZjhlZjU0ZmE3ZDJjOWVmOGUyMWQ4ZGYzMGRmOWFjMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmMDM3MmYxZmNiZDc1Mjc5YjZmMzI2YjU4MWE5OWM1ZGY5Mzc5NTA3NzZlYTg4YTZkODdmZGRjMmEyYTMyZmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2c89a64efde646c89d04b13917bb8865",
+      "statement": "多知识点会话暂停时，agent 可把 pending_concepts 与 session_topic 写入锚点笔记的 frontmatter；下次 /ttl 检测到后询问是否续学。",
+      "evidence": [
+        {
+          "resource": "repo://SKILL.md#L195-L228",
+          "version": "repo-lines-v1:sha256:571fc493af470e504191a35cad9fa24da86bfc7cade342fb3624b28ab6efb058:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyYTIxOWQwZDVkOTVjZjg4Yzk2MTllMWNmYTFmZDhiMjMwOTAxNzA2MWEzNWQyMTFiODM0ZmJhNTU2OTNlZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyZGZiMDU2OGQ2ODMyYmMxZjcwOTljOGFkZmE2Zjc1MDkwYTEwYmQ5MmZlMzY0OGNlZmZhNDI4MjQ0MzM4ZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxNzE2MjcyNGQyNThjMDE5MzY0YWJkYzMzNmM3MjI4Y2Y1Y2MxMmYxYjFmOGVlMDIxNjRhZjE4YjFhZTZiN2IifQ"
+        },
+        {
+          "resource": "repo://SKILL.md#L577-L578",
+          "version": "repo-lines-v1:sha256:2fed0f813ddb7309ff7424219cd201ee1a115a0d30be7736d6eecf4e75fcbfec:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzAyN2YyNWUzZWU3MzI5OGQwMWVhNTdhNmQ5MWUzZTQ3MjZjMmMyMzdjYTk4ODMwZmYzMzU5YTMxYjU5OGNiOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGNhYmM1YzIwMmMwNzAzYTJhZTY1NjJkZTMxNDk0OTQ5NDU1MzI0NmYyMjI3MTkyODk5NDMyMzkwZGU0OTI2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGI1NzQzMzkwYjYzYmZkZmQ3YTI1YmMyZTA1ZGZhYWQ2NWY0MmQ2ZjdiOTBjNTYyZTE3ODMyYmM3ZGMwMmYzNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTQxZDM4YTVhMjg3YzNjM2U3Y2I5YjI3OTI3OTk1NmYzYWY0MmRkZGU1YWFhOGI2MDAxNDczMTQ3M2U4NDQ4ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f7003e7389514583a0ff60786dfbe6c0",
+      "statement": "会话完成 ≥4 个知识点时，除每个知识点的 S 模板笔记外，还会创建一篇 M 规模会话总结笔记，并以 done 状态移到领域文件夹。",
+      "evidence": [
+        {
+          "resource": "repo://SKILL.md#L246-L263",
+          "version": "repo-lines-v1:sha256:c25589915e45768e000ca622752a011bcd6279e4918e879fcf6811723746ae40:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5NmU0NzE2NDBhZjc1ZGM1ZmM1MzZiYzc1MWUwZWI3ZjRmYzNjOTYxZjU4MWRiMzI0ZGVhOGU0MDcxOTY5N2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiMWU0YWU4MWY5NzIzMTc4YjU0MTE1YjA1MDg1NGE0MDhiNjM0NGE4ZGZhYTRiOTgzNjlmNDQ3OTQwZmFiNjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwMGQwNjBlYjY5M2QwMTcyOTE3NTBiMzI3ODUyZWM4MzgwNGNiNDZmNTZlZDk4ODFlNmFkZTQ5MDUzYzMzNWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjY2UzNjFkZGU4ZDYwOTYyZjBiZmQzMDhmOWVlNWYxNjgyNDQ4OTA5YjBhZTIyZDUyNTZlNmVjM2U1NmVlYTEifQ"
+        },
+        {
+          "resource": "repo://SKILL.md#L585-L585",
+          "version": "repo-lines-v1:sha256:1cad475587ac8928790dc9ba6862df547d0bea96205c10f5332d11ef65147486:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWNhZDQ3NTU4N2FjODkyODc5MGRjOWJhNjg2MmRmNTQ3ZDBiZWE5NjIwNWMxMGY1MzMyZDExZWY2NTE0NzQ4NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWNhZDQ3NTU4N2FjODkyODc5MGRjOWJhNjg2MmRmNTQ3ZDBiZWE5NjIwNWMxMGY1MzMyZDExZWY2NTE0NzQ4NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjJkNjU2ZjViYTdjMDdhNGRlZTY4YmJhZDBhNjNiZGEyOTNlMGRkZjhmMWZkYjNjMmY4ZTg2MzZlOWY4M2MwNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGZhYTYyNzc4ZjY4YmI0OWYzYTc1Yjg5ZGJkYWFlNTFmYTA1NzBjOTVhNDFiZjJiZTBlMDA5ZTNkMDdlMDI2NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_852ee7990f6f4efeac1ed15df41dbe85",
+      "statement": "plan.md 记录多知识点会话迭代计划，包括 9 项澄清决策、P0 缺陷修复和两个阻断项的推荐方案，属于历史计划而非现行规范。",
+      "evidence": [
+        {
+          "resource": "repo://plan.md#L1-L27",
+          "version": "repo-lines-v1:sha256:ebf5fd9b43dcf01cded27b73fe2531a171145676ebf67649aecaf63e547b083b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyZGQ4MzFjODUxOWQ3YmM1ODJhMDUwOWJjMTk0Y2VkMjM3Mjk2MTI3MTZlYmMxZmFiY2NkMmExNTUxNzA2YzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3M2M0ZmU4YWFkYTdmOTk0MTRlZmI3NmI1NmEyNjdmY2Y5M2JjMGNlYTZjMTgwNmIxOWVmODdlNjJhMGJkNmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmMmI3ZGI4Zjk1OTM3YjAyNDQ5ZmU1MTg1YzcxMzU5M2NiMWExZTQzMDhlYTVhNzRlN2U4MTVjMTEzZWMxYjcifQ"
+        },
+        {
+          "resource": "repo://plan.md#L197-L290",
+          "version": "repo-lines-v1:sha256:ea9b785f573d2416e7d14e0f2d650bf5520546b0e1323868159d6ecfec0407ed:eyJzZWxlY3RlZExpbmVDb3VudCI6OTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjNWRhMjNlZjk1ZjZiYWJlMjhmNzI0MTM1ZWU3NTk3MWQxNTM4M2VjY2QxNGQ5OTA2NDFmNGJiMTk4MmQ5MzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhM2Q3YWQ1OTNlMjNhZDRlNzY2MmZiNDRlYmU4YmVjMDMzY2Y1OTE1NTc3ZjMzNjY5OTE4MDYzY2EwZTk5NmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4MTdhMDk3Y2Q2ZmRkNjZmNTJhZWFlNjVkODYwMDkyMGM5ZmQ2ZjRhNmQ0MmQ1MWMwOWRiZDkzZjA1ZTZhYjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_178ee4d40888496fb85bdf8c65c581f9",
+      "statement": "docs/adr/README.md 是 ADR 索引，记录当前没有 ADR、仓库已停更、没有 CI，并给出文档变更的本地验证方式。",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/README.md",
+          "version": "repo-file-v1:sha256:22102b49d39cf3a48b6db46c3ffb142f6386cec9ee8fe86baee1d423bb26e1d4"
+        }
+      ]
+    },
+    {
+      "id": "claim_8db472da0d844ea4930d012cc100961c",
+      "statement": "README.md 是面向使用者的入口，描述技能功能、安装配置、状态模型与工作流。",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L1-L109",
+          "version": "repo-lines-v1:sha256:be96ccea0f8ce1fce9b127e30f6cdf8f21f5f953fc331da6f61f0f1bce5a2b57:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmNDhjMWZlZGU3MmZiM2UxODc0ZTgwYTBlNzQ0YjlhMTlmMTYwZmU4MWRjYWRkZmIxNzM4N2ZkYTY0YTQyYmNlIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJiODdiYzA4MTZjOGFiMDAwZDA1ODQyNzY0M2EyYWEwOWFkZWI0ZmM1NDcwZTBmZTQ5MTMzMGY0YjljYTI3MDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJhODc3NDdhYWViOTc1ZWY0MTgzMGUzOThlMzY5NjU3MmM1OTU4MTQ3NzZiMGU3ZWM3YTg0OGNlNzI1NDEzZDE0In0"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-19T18:17:47.369Z"
+  }
+}
